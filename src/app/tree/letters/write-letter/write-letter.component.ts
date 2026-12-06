@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, Input, ViewChild, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { BlackListResponse, BlackListService } from './black-list.service';
 import { HttpClient } from '@angular/common/http';
@@ -12,6 +12,7 @@ import { Present } from 'src/app/models/present.model';
     templateUrl: './write-letter.component.html',
     styleUrls: ['./write-letter.component.scss'],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 // todo rozszerzyć o typy
@@ -63,7 +64,7 @@ export class WriteLetterComponent {
       name: ['', Validators.required],
       link: '',
       additionalInfo: '',
-      timesPicked: '',
+      timesPicked: 0,
     });
     this.getPresentsList.push(present);
   }
@@ -109,12 +110,12 @@ export class WriteLetterComponent {
   private sendForm(){
     const body = this.presentsLetter.value;
     if(this.letterData){
-      return this.http.put('modify-letter/'+this.id, body).subscribe(resp=>{
+      return this.http.put('api/letters/'+this.id, body).subscribe(resp=>{
         console.log(resp);
         this.letter.nativeElement.classList.add('send');
       });
     }
-    return this.http.post('send-letter', body).subscribe(resp=>{
+    return this.http.post('api/letters', body).subscribe(resp=>{
       console.log(resp);
       this.letter.nativeElement.classList.add('send');
     });

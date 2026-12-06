@@ -1,5 +1,5 @@
 
-import { Component, Inject, inject, signal, ViewChild } from '@angular/core';
+import { Component, Inject, inject, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
@@ -20,11 +20,12 @@ import { User } from './user.model';
   ],
   providers: [],
   templateUrl: './login.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
   private userService = inject(UserService)
-  lfb: LiveFormBuilder = new LiveFormBuilder()
+  lfb = new LiveFormBuilder<LoginModel>()
 
   showLoginLoader: boolean = false
 

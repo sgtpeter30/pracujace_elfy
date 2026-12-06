@@ -1,8 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
-import { map } from 'rxjs';
 import { Person } from 'src/app/models/person.model';
 
 @Component({
@@ -10,6 +9,7 @@ import { Person } from 'src/app/models/person.model';
     templateUrl: './present.component.html',
     styleUrls: ['./present.component.scss'],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PresentComponent {
@@ -28,10 +28,7 @@ export class PresentComponent {
     this.getData();
   }
   getData(){
-    this.http.get('get-letter/'+this.id)
-    .pipe(map((data: any)=>{
-      return data[0]
-    }))
+    this.http.get<Person>('api/letters/'+this.id)
     .subscribe((data: Person) => {
       console.log(data);      
       return this.letter = data
@@ -39,7 +36,7 @@ export class PresentComponent {
   }
 
   sendData(){
-    this.http.put('modify-letter/'+this.id, this.letter).subscribe((data: Person) => {
+    this.http.put<Person>('api/letters/'+this.id, this.letter).subscribe((data: Person) => {
       console.log(data)
     })
   }

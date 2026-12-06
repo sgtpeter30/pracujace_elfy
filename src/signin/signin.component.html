@@ -1,4 +1,4 @@
-<app-live-form [formModel]='signInLiveBuilder' [formSignal]='signInForm' [showLoader]='false'></app-live-form>
+<app-live-form [formModel]='signInLiveBuilder' [formSignal]='signInForm' [formDataSignal]='signInFormSignal' [showLoader]='false'></app-live-form>
 @if (signInForm()?.errors().length !== 0 && signInForm.passwordVerification().dirty()) {
   <mat-error>
     {{signInForm()?.errors()[0]?.message}}

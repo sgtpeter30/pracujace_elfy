@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { form, PathKind, required, Schema, schema, SchemaPathTree, validateTree } from '@angular/forms/signals';
 import { MatButtonModule } from '@angular/material/button';
 import { LiveFormBuilder, LiveFormComponent, LiveFormModel, PasswordField, TextField } from '@props-and-tinkering/pt-core';
@@ -34,11 +34,12 @@ function customValidator(root: SchemaPathTree<UserCreation, PathKind.Root>){
     MatError
 ],
   templateUrl: './signin.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './signin.component.scss',
 })
 export class SigninComponent {
   userService = inject(UserService)
-  lfb: LiveFormBuilder = new LiveFormBuilder()
+  lfb = new LiveFormBuilder<UserCreation>()
   signInFormSignal = signal<UserCreation>({
     login: "",
     password: "",

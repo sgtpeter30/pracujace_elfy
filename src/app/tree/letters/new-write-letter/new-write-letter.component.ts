@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, signal, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, inject, signal, ViewChild, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { form } from '@angular/forms/signals';
 import { ColorField, DateField, LiveFormBuilder, LiveFormComponent, LiveFormModel, TextField } from '@props-and-tinkering/pt-core';
 import { drawPapyrus } from 'src/app/functions/papyrus';
@@ -15,6 +15,7 @@ import { NewLetterService } from '../new-letter-service';
   templateUrl: './new-write-letter.component.html',
   styleUrl: './new-write-letter.component.scss',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class NewWriteLetterComponent {
@@ -22,7 +23,7 @@ export class NewWriteLetterComponent {
   userService = inject(UserService)
   newLetterService = inject(NewLetterService)
   
-  lfb: LiveFormBuilder = new LiveFormBuilder()
+  lfb = new LiveFormBuilder<SantaLetter>()
   letterFormSignal = signal<SantaLetter>({
     person: this.userService.userLogin(),
     submissionDate: new Date(),
